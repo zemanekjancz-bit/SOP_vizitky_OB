@@ -355,9 +355,62 @@
     background: var(--bg);
   }
 
+  /* ─── Tablet ─── */
+  @media (max-width: 900px) {
+    main { max-width: 100%; padding: 40px 40px 80px; }
+    header { padding: 80px 40px; }
+    footer { padding: 32px 40px; }
+  }
+
+  /* ─── Mobile ─── */
   @media (max-width: 640px) {
-    header, main, footer { padding-left: 24px; padding-right: 24px; }
+    header {
+      padding: 56px 20px 48px;
+    }
+    header img { height: 44px; }
+    header h1 { font-size: 26px; }
+    header p { font-size: 12px; }
+
+    main { padding: 28px 16px 60px; }
+
     .specs { grid-template-columns: 1fr 1fr; }
+    .specs .spec { padding: 12px 14px; }
+
+    .step { gap: 14px; }
+    .step-left { width: 24px; }
+    .step-dot { width: 24px; height: 24px; font-size: 10px; }
+
+    .items li { padding: 12px 14px; font-size: 12px; }
+    .checklist li { padding: 11px 14px; font-size: 12px; }
+    .block-title { font-size: 12px; padding: 12px 14px; }
+    .warn { font-size: 12px; padding: 12px 14px; }
+    .filelist { font-size: 12px; padding: 14px 16px; }
+
+    /* Tabulka — vodorovný scroll */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { min-width: 520px; }
+    td, th { padding: 9px 10px; font-size: 11px; }
+
+    /* Dvousloupcový grid → jeden sloupec */
+    .grid-2 { grid-template-columns: 1fr !important; }
+
+    /* Slider */
+    .card-slide img { height: 200px; }
+    .cs-btn { width: 28px; height: 28px; font-size: 18px; }
+
+    /* Patička */
+    footer { padding: 28px 20px 24px; }
+    .footer-meta { flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+    .footer-video { max-width: 100%; }
+
+    /* Checklist kategorie */
+    .checklist .cat { padding: 8px 14px; font-size: 10px; }
+  }
+
+  @media (max-width: 380px) {
+    header h1 { font-size: 22px; }
+    .specs { grid-template-columns: 1fr; }
+    .spec-v { font-size: 15px; }
   }
 
   /* ─── Accordion & střídání barev kroků ─── */
@@ -803,6 +856,7 @@
 
       <p style="font-size:13px; color:var(--mid); margin-bottom:14px;">Po schválení designu klientem zkontroluj tabulku s daty před tím, než začneš cokoliv vyplňovat.</p>
 
+      <div class="table-wrap">
       <table>
         <thead>
           <tr><th>Sloupec</th><th>Obsah</th><th>Příklad</th><th>Poznámka</th></tr>
@@ -821,9 +875,10 @@
           <tr><td>Poznámka</td><td>Spec. požadavky</td><td>Bez QR, jiná adresa…</td><td>—</td></tr>
         </tbody>
       </table>
+      </div>
       <p style="font-size: 12px; color: var(--muted); margin-top: 8px; margin-bottom: 16px;">* Povinné pole — bez něj nelze vizitku dokončit.</p>
 
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px;">
+      <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px;">
         <div class="block">
           <div class="block-title">Zkontroluj</div>
           <ul class="items" style="border: none; box-shadow: none; border-radius: 0;">
