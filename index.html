@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOP · Výroba vizitek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: hsl(192, 23%, 47%);
+    --primary-light: hsl(192, 23%, 57%);
+    --primary-neon: hsl(192, 45%, 65%);
+    --bg: hsl(0, 0%, 98%);
+    --white: hsl(0, 0%, 100%);
+    --ink: hsl(0, 0%, 10%);
+    --mid: hsl(0, 0%, 40%);
+    --muted: hsl(0, 0%, 60%);
+    --border: hsl(0, 0%, 90%);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  header {
+    background: linear-gradient(to bottom, hsl(0,0%,0%,0.35), hsl(0,0%,0%,0.55)), url('on-board_bg_dark.png') center/cover no-repeat;
+    color: #fff;
+    padding: 120px 64px;
+    border-bottom: 2px solid var(--primary);
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--primary-light);
+    margin-bottom: 10px;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  header h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+
+  header p {
+    margin: 12px auto 0;
+    font-size: 13px;
+    color: hsl(0, 0%, 55%);
+    max-width: 520px;
+  }
+
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 64px 100px;
+  }
+
+  /* STEP */
+  .step {
+    display: flex;
+    gap: 28px;
+    margin-bottom: 8px;
+  }
+
+  .step-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 32px;
+  }
+
+  .step-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    flex-shrink: 0;
+    box-shadow: 0 0 12px hsl(192, 23%, 47%, 0.3);
+  }
+
+  .step-line {
+    width: 1px;
+    flex: 1;
+    background: hsl(192, 23%, 47%, 0.2);
+    min-height: 20px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+  }
+
+  .step-body {
+    padding-top: 4px;
+    padding-bottom: 32px;
+    flex: 1;
+  }
+
+  .step-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  /* ITEMS */
+  .items {
+    list-style: none;
+    border: 1px solid var(--border);
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px -1px hsl(0, 0%, 0%, 0.06);
+  }
+
+  .items li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.6;
+    transition: background 0.15s ease;
+  }
+
+  .items li:hover { background: hsl(192, 23%, 47%, 0.03); }
+  .items li:last-child { border-bottom: none; }
+
+  .items li .arrow {
+    color: var(--primary-light);
+    flex-shrink: 0;
+    padding-top: 1px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .items li strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* WARN */
+  .warn {
+    background: #fffbf0;
+    border: 1px solid #f0d98a;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #7a5c10;
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+  }
+
+  /* SPECS */
+  .specs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .spec {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    border-top: 3px solid var(--primary);
+    box-shadow: 0 2px 8px -1px hsl(0, 0%, 0%, 0.06);
+  }
+
+  .spec-l {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .spec-v {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary);
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .spec-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* FILE LIST */
+  .filelist {
+    background: linear-gradient(135deg, hsl(0, 0%, 10%), hsl(0, 0%, 14%));
+    color: #bbb;
+    border-radius: 8px;
+    padding: 18px 22px;
+    font-size: 13px;
+    line-height: 2.2;
+    margin-top: 12px;
+    border: 1px solid hsl(192, 23%, 47%, 0.2);
+  }
+
+  .filelist .dim { color: #444; font-size: 12px; }
+
+  /* TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 13px;
+    margin-top: 2px;
+    box-shadow: 0 2px 8px -1px hsl(0, 0%, 0%, 0.06);
+  }
+
+  th {
+    background: var(--primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--mid);
+  }
+
+  tr:hover td { background: hsl(192, 23%, 47%, 0.03); }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { font-weight: 600; color: var(--ink); }
+
+  /* CHECKLIST */
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--primary);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--ink);
+  }
+
+  .checklist {
+    list-style: none;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px -1px hsl(0, 0%, 0%, 0.06);
+  }
+
+  .checklist li {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--mid);
+    transition: background 0.15s ease;
+  }
+
+  .checklist li:hover { background: hsl(192, 23%, 47%, 0.03); }
+  .checklist li:last-child { border-bottom: none; }
+
+  .box {
+    width: 17px;
+    height: 17px;
+    border: 1.5px solid hsl(192, 23%, 47%, 0.4);
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .checklist .cat {
+    background: hsl(192, 23%, 47%, 0.08);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--primary);
+    padding: 10px 18px;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  footer {
+    background: #000;
+    color: #555;
+    padding: 40px 64px 32px;
+    font-size: 12px;
+    border-top: 1px solid hsl(192, 23%, 47%, 0.2);
+    text-align: center;
+  }
+
+  .footer-video {
+    display: block;
+    margin: 0 auto 24px;
+    max-width: min(100%, 560px);
+    height: auto;
+  }
+
+  .footer-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer span:last-child { color: var(--primary-light); }
+
+  .block {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px -1px hsl(0, 0%, 0%, 0.06);
+  }
+
+  .block-title {
+    font-weight: 600;
+    font-size: 13px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+  }
+
+  @media (max-width: 640px) {
+    header, main, footer { padding-left: 24px; padding-right: 24px; }
+    .specs { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ─── Accordion & střídání barev kroků ─── */
+  .step {
+    border-radius: 10px;
+    padding: 16px 20px 12px;
+    border: 1px solid transparent;
+    margin-bottom: 6px;
+  }
+  .step-odd {
+    background: var(--white);
+    border-color: var(--border);
+    box-shadow: 0 1px 6px -1px hsl(0,0%,0%,0.06);
+  }
+  .step-even {
+    background: hsl(192, 23%, 97%);
+    border-color: hsl(192, 23%, 90%);
+  }
+  .step-body { padding-bottom: 8px; }
+  .step-title {
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .step-chev {
+    color: var(--primary-light);
+    font-size: 18px;
+    line-height: 1;
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+  }
+  .step.is-collapsed .step-chev { transform: rotate(-90deg); }
+  .step-content {
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.2s ease;
+    opacity: 1;
+  }
+  .step.is-collapsed .step-content { opacity: 0; }
+  .step.is-collapsed .step-line {
+    min-height: 0 !important;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  /* ─── Side navigation ─── */
+  .sidenav {
+    position: fixed;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 178px;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    z-index: 100;
+    scrollbar-width: none;
+    background: hsl(0,0%,9%,0.93);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 16px;
+    border: 1px solid hsl(0,0%,100%,0.07);
+    padding: 14px 8px;
+    box-shadow: 0 8px 32px hsl(0,0%,0%,0.35);
+  }
+  .sidenav::-webkit-scrollbar { display: none; }
+  .sidenav-label {
+    font-size: 9px;
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: hsl(0,0%,38%);
+    padding: 0 8px;
+    margin-bottom: 10px;
+  }
+  .sidenav-list { list-style: none; }
+  .sidenav-list li a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    font-size: 11px;
+    color: hsl(0,0%,55%);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: color 0.15s, background 0.15s;
+    line-height: 1.3;
+  }
+  .sidenav-list li a:hover {
+    color: #fff;
+    background: hsl(0,0%,100%,0.06);
+  }
+  .sidenav-list li a.active {
+    color: #fff;
+    background: var(--primary);
+    box-shadow: 0 0 14px hsl(192,23%,47%,0.45);
+  }
+  .sn-num {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: hsl(192,23%,47%,0.18);
+    color: hsl(192,23%,70%);
+    font-size: 9px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sidenav-list li a.active .sn-num {
+    background: hsl(0,0%,100%,0.2);
+    color: #fff;
+  }
+  .sidenav-list li.sn-divider {
+    height: 1px;
+    background: hsl(0,0%,100%,0.07);
+    margin: 6px 4px;
+  }
+  @media (max-width: 1200px) { .sidenav { display: none; } }
+
+  /* ─── Card slider ─── */
+  .card-slider {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    background: hsl(0,0%,10%);
+    margin-top: 16px;
+  }
+  .card-track-wrap { overflow: hidden; }
+  .card-track {
+    display: flex;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .card-slide {
+    flex: 0 0 100%;
+    position: relative;
+  }
+  .card-slide img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    display: block;
+    background: hsl(0,0%,10%);
+    padding: 16px;
+  }
+  .card-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 40px 16px 14px;
+    background: linear-gradient(to top, hsl(0,0%,0%,0.65), transparent);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .cs-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: hsl(0,0%,0%,0.5);
+    backdrop-filter: blur(4px);
+    border: 1px solid hsl(0,0%,100%,0.15);
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+    padding: 0;
+    line-height: 1;
+    z-index: 2;
+  }
+  .cs-btn:hover { background: hsl(192,23%,47%,0.8); }
+  .cs-prev { left: 10px; }
+  .cs-next { right: 10px; }
+  .cs-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 2;
+  }
+  .cs-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: hsl(0,0%,100%,0.35);
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    padding: 0;
+  }
+  .cs-dot.active {
+    background: var(--primary-neon);
+    transform: scale(1.5);
+  }
+
+  /* ─── Lightbox ─── */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: hsl(0,0%,0%,0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+  }
+  .lightbox.is-open { display: flex; }
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 24px 80px hsl(0,0%,0%,0.6);
+    animation: lb-in 0.2s ease;
+  }
+  @keyframes lb-in {
+    from { opacity: 0; transform: scale(0.94); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    color: hsl(0,0%,70%);
+    font-size: 28px;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.15s;
+    background: none;
+    border: none;
+    padding: 4px 8px;
+  }
+  .lightbox-close:hover { color: #fff; }
+  .card-slide img { cursor: zoom-in; }
+</style>
+</head>
+<body>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close">&#10005;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<nav class="sidenav">
+  <div class="sidenav-label">Navigace</div>
+  <ul class="sidenav-list">
+    <li><a href="#vstupni-kontrola">Ověř zadání</a></li>
+    <li class="sn-divider"></li>
+    <li><a href="#krok-1"><span class="sn-num">1</span>&nbsp;Návrh designu</a></li>
+    <li><a href="#krok-2"><span class="sn-num">2</span>&nbsp;Produkční soubor</a></li>
+    <li><a href="#krok-3"><span class="sn-num">3</span>&nbsp;Data od klienta</a></li>
+    <li><a href="#krok-4"><span class="sn-num">4</span>&nbsp;Vyplň data</a></li>
+    <li><a href="#krok-5"><span class="sn-num">5</span>&nbsp;QR kód</a></li>
+    <li><a href="#krok-6"><span class="sn-num">6</span>&nbsp;Illustrator</a></li>
+    <li><a href="#krok-7"><span class="sn-num">7</span>&nbsp;Parciální lak</a></li>
+    <li><a href="#krok-8"><span class="sn-num">8</span>&nbsp;Finální export</a></li>
+    <li><a href="#krok-9"><span class="sn-num">9</span>&nbsp;Schválení klientem</a></li>
+    <li class="sn-divider"></li>
+    <li><a href="#checklist">Checklist</a></li>
+  </ul>
+</nav>
+
+<header>
+  <img src="icon_white_transp.png" alt="ON-BOARD logo" style="height: 56px; width: auto; display: block; margin: 0 auto 20px;">
+<h1>Výroba vizitek</h1>
+  <p>Dodržuj tento postup u každé zakázky — zajistí, že všichni grafici odevzdávají stejně připravené soubory. Pokud máš návrh jak dělat jinak nebo efektivněji, přijď s návrhem.</p>
+</header>
+
+<main>
+
+  <!-- VSTUPNÍ KONTROLA -->
+  <div class="block" id="vstupni-kontrola" style="margin-bottom: 8px;">
+    <div class="block-title">Než začneš navrhovat — ověř si zadání</div>
+    <ul class="items" style="border: none; box-shadow: none; border-radius: 0;">
+      <li style="border-top: 1px solid var(--border);"><span class="arrow">→</span><span><strong>Jedna verze vizitky, nebo víc?</strong><br><span style="color:var(--muted)">Zjisti, zda jde o jednu variantu nebo zda existují mutace — různé jazykové verze, pozice, pobočky nebo značky. Každá varianta může vyžadovat jiný layout nebo obsah.</span></span></li>
+      <li><span class="arrow">→</span><span><strong>Jsou podklady ke značce kompletní?</strong><br><span style="color:var(--muted)">Brand manuál, vektorové logo, schválené barvy a fonty. Pokud něco chybí, zastav se a vyžádej přes PM.</span></span></li>
+      <li><span class="arrow">→</span><span><strong>Je znám typ papíru nebo gramáž?</strong><br><span style="color:var(--muted)">Pokud zadání tuto informaci neobsahuje, doptat se PM. Pokud ani PM neví, navrhni prémiovější variantu — správný papír zásadně ovlivňuje výsledný dojem z vizitky.</span></span></li>
+    </ul>
+  </div>
+
+  <!-- KROK 1 -->
+  <div class="step" id="krok-1">
+    <div class="step-left">
+      <div class="step-dot">1</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step-body">
+      <div class="step-title">Návrh designu</div>
+
+      <p style="font-size:13px; color:var(--mid); margin-bottom:14px;">Každý klient dostává unikátní vizitku — v této fázi navrhuj volně, bez šablony. Cíl je schválení od klienta. Technické věci (spad, pojmenování) řešíš až v kroku 2.</p>
+
+      <div class="specs">
+        <div class="spec">
+          <div class="spec-l">Výchozí formát agentury</div>
+          <div class="spec-v">90 × 50 mm</div>
+          <div class="spec-sub">jinak dle briefu / tiskárny</div>
+        </div>
+        <div class="spec">
+          <div class="spec-l">Min. okraj pro texty</div>
+          <div class="spec-v">3 mm</div>
+          <div class="spec-sub">od hrany vizitky</div>
+        </div>
+        <div class="spec">
+          <div class="spec-l">Strany</div>
+          <div class="spec-v">přední + zadní</div>
+          <div class="spec-sub">navrhnout obě</div>
+        </div>
+      </div>
+
+      <ul class="items">
+        <li><span class="arrow">→</span><span>Navrhuj volně — unikátní layout pro každého klienta.</span></li>
+        <li><span class="arrow">→</span><span><strong>Drž se brand manuálu klienta</strong> — fonty, barvy a grafické prvky musí odpovídat schválené identitě. Pokud brand manuál chybí, zastav se a vyžádej ho přes PM před zahájením návrhu.</span></li>
+        <li><span class="arrow">→</span><span>Výchozí formát agentury je <strong>90 × 50 mm</strong>. Pokud brief nebo tiskárna určí jiný rozměr, řiď se zadáním zakázky — a uprav podle toho spad i bezpečnou zónu.</span></li>
+        <li><span class="arrow">→</span><span>Texty a logo musí být <strong>min. 3 mm od hrany vizitky</strong> — ani v návrhu to neporušuj, aby nedošlo ke zbytečnému přepracování po schválení.</span></li>
+        <li><span class="arrow">→</span><span>Použij <strong>jméno a firmu klienta</strong> — telefonní číslo si vymysli, nebo vyžádej přes PM. Reálná data (email, adresa…) se doplňují až po schválení designu.</span></li>
+        <li><span class="arrow">→</span><span>Návrh odešli PM ke schválení klientem. <strong>Bez schválení nepokračuj na krok 2.</strong></span></li>
+      </ul>
+
+      <div style="margin-top: 16px; background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px -1px hsl(0,0%,0%,0.06);">
+        <div style="padding: 14px 18px; border-bottom: 1px solid var(--border); font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px; background: var(--bg); display: flex; align-items: center; gap: 8px;">
+          ✦ <span>Vizitka musí působit prémiově — zvažuj tyto prvky</span>
+        </div>
+        <ul class="items" style="border: none; box-shadow: none; border-radius: 0;">
+          <li style="border-top: 1px solid var(--border);"><span class="arrow" style="color: var(--primary);">→</span><span><strong>Parciální lak</strong><br><span style="color:var(--muted)">Jasně urči, co bude lakem pokryto — typicky logo, název firmy nebo výrazný grafický prvek. Lak se hodí na větší plochy a čisté tvary. <strong>Tiskárny odmítají tisknout lak na drobné detaily</strong> (QR kódy, malé texty, tenké linky) — kvůli technické funkčnosti a kvalitě výsledku.</span></span></li>
+          <li><span class="arrow" style="color: var(--primary);">→</span><span><strong>Logo nebo grafika ve vodoznaku</strong><br><span style="color:var(--muted)">Jemné opakování loga či grafického prvku v pozadí — nízká opacita, subtilní efekt hloubky. Funguje dobře na světlých i tmavých plochách.</span></span></li>
+          <li><span class="arrow" style="color: var(--primary);">→</span><span><strong>Pattern / opakující se grafický motiv</strong><br><span style="color:var(--muted)">Využij brandové prvky klienta jako strukturu pozadí. Pattern nesmí vizuálně přebíjet obsah — slouží jako textura, ne dominanta.</span></span></li>
+          <li><span class="arrow" style="color: var(--primary);">→</span><span><strong>Tmavé nebo sytě barevné provedení</strong><br><span style="color:var(--muted)">Černá, tmavě modrá nebo jiná sytá barva jako dominantní plocha okamžitě zvyšuje vnímání kvality.</span></span></li>
+          <li><span class="arrow" style="color: var(--primary);">→</span><span><strong>Zadní strana jako nositel identity</strong><br><span style="color:var(--muted)">Neodkládej zadní stranu na potom. Mnohdy je silnějším grafickým výrazem než přední — využij ji pro logo, pattern nebo barevnou plochu.</span></span></li>
+        </ul>
+      </div>
+
+      <div class="card-slider">
+        <div class="card-track-wrap">
+          <div class="card-track">
+            <div class="card-slide">
+              <img src="vizitka-grinex.png" alt="Vizitka Grinex">
+              <span class="card-caption">Grinex</span>
+            </div>
+            <div class="card-slide">
+              <img src="vizitka-Mixtio.png" alt="Vizitka Mixtio">
+              <span class="card-caption">Mixtio</span>
+            </div>
+            <div class="card-slide">
+              <img src="vizitka-OK-Aviation.png" alt="Vizitka OK Aviation">
+              <span class="card-caption">OK Aviation</span>
+            </div>
+          </div>
+        </div>
+        <button class="cs-btn cs-prev" aria-label="Předchozí">&#8249;</button>
+        <button class="cs-btn cs-next" aria-label="Další">&#8250;</button>
+        <div class="cs-dots">
+          <button class="cs-dot active"></button>
+          <button class="cs-dot"></button>
+          <button class="cs-dot"></button>
+        </div>
+      </div>
+
+      <div class="block" style="margin-top: 16px;">
+        <div class="block-title">Kontrola čitelnosti — velikost písma</div>
+        <ul class="items" style="border: none; box-shadow: none; border-radius: 0;">
+          <li style="border-top: 1px solid var(--border);"><span class="arrow">→</span><span>Kontaktní text (telefon, e-mail, pozice) drž ideálně na <strong>minimálně 7–8 pt</strong>. Drobný doplňkový text nepoužívej pod <strong>6 pt</strong>.</span></li>
+          <li><span class="arrow">→</span><span>U malých textů <strong>vyhýbej se extrémně tenkým řezům písma</strong> — při tisku mohou ztratit čitelnost nebo se rozmazat.</span></li>
+          <li><span class="arrow">→</span><span>Světlý text na tmavém pozadí kontroluj přísněji — i správná velikost může být nečitelná, pokud je kontrast nedostatečný nebo řez příliš tenký.</span></li>
+          <li><span class="arrow">→</span><span><strong>Zkontroluj návrh ve skutečné velikosti 1:1</strong> — ve Figmě nastav zobrazení na 100 % a posouď čitelnost v reálném měřítku, ne v náhledu.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- KROK 2 -->
+  <div class="step" id="krok-2">
+    <div class="step-left">
+      <div class="step-dot">2</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step-body">
+      <div class="step-title">Připrav produkční soubor ve Figmě</div>
+
+      <p style="font-size:13px; color:var(--mid); margin-bottom:14px;">Design je schválený. Teď z něj udělej soubor připravený pro tisk — správný spad, pojmenování a struktura.</p>
+
+      <div class="specs">
+        <div class="spec">
+          <div class="spec-l">Frame se spadem</div>
+          <div class="spec-v">vizitka +6 mm</div>
+          <div class="spec-sub">+3 mm každá strana</div>
+        </div>
+        <div class="spec">
+          <div class="spec-l">Bezpečná zóna</div>
+          <div class="spec-v">min. 3 mm</div>
+          <div class="spec-sub">od řezové hrany</div>
+        </div>
+        <div class="spec">
+          <div class="spec-l">Grafika (spad)</div>
+          <div class="spec-v">až na kraj</div>
+          <div class="spec-sub">pokrýt celý frame</div>
+        </div>
+      </div>
+
+      <ul class="items">
+        <li><span class="arrow">→</span><span>Rozšiř frame o <strong>+3 mm na každou stranu</strong> oproti rozměru vizitky (výchozí 90×50 mm = frame 96×56 mm). Grafika musí pokrývat celý okraj.</span></li>
+        <li><span class="arrow">→</span><span>Přidej zamčená vodítka: řezová hrana (= rozměr vizitky) a bezpečná zóna (= rozměr vizitky −3 mm na každou stranu).<br><span style="color:var(--muted)">Příklad: vizitka 90 × 50 mm → bezpečná zóna 84 × 44 mm.</span></span></li>
+        <li><span class="arrow">→</span><span>Frame pojmenuj: <strong>VIZITKA_predni_PRIJMENI_Jmeno</strong> a <strong>VIZITKA_zadni_PRIJMENI_Jmeno</strong></span></li>
+        <li><span class="arrow">→</span><span>Zkontroluj, že žádný důležitý prvek nezasahuje mimo bezpečnou zónu.</span></li>
+      </ul>
+
+      <div class="block" style="margin-top: 16px;">
+        <div class="block-title">Obrázky a grafika — kontrola kvality</div>
+        <ul class="items" style="border: none; box-shadow: none; border-radius: 0;">
+          <li style="border-top: 1px solid var(--border);"><span class="arrow">→</span><span>Fotografie, textury nebo rastrové prvky musí mít <strong>minimálně 300 DPI ve finální tiskové velikosti</strong>. Nepoužívej screenshoty, náhledy z webu ani komprimované JPG.</span></li>
+          <li><span class="arrow">→</span><span>Logo a ikony vždy ve <strong>vektoru</strong> (SVG, AI, EPS). Pokud klient dodal jen bitmapové logo, zastav se a vyžádej vektorovou verzi přes PM.</span></li>
+          <li><span class="arrow">→</span><span>Zkontroluj grafiku ve skutečné velikosti (100 %). Pokud bitmapa vypadá rozmazaně nebo pixelovaně, <strong>neexportuj do tisku bez konzultace s PM.</strong></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- KROK 3 -->
+  <div class="step" id="krok-3">
+    <div class="step-left">
+      <div class="step-dot">3</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step-body">
+      <div class="step-title">Zkontroluj data od klienta (Excel)</div>
+
+      <p style="font-size:13px; color:var(--mid); margin-bottom:14px;">Po schválení designu klientem zkontroluj tabulku s daty před tím, než začneš cokoliv vyplňovat.</p>
+
+      <table>
+        <thead>
+          <tr><th>Sloupec</th><th>Obsah</th><th>Příklad</th><th>Poznámka</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Jméno *</td><td>Křestní jméno</td><td>Richard</td><td>—</td></tr>
+          <tr><td>Příjmení *</td><td>Příjmení</td><td>Jahoda</td><td>—</td></tr>
+          <tr><td>Titul před</td><td>Ing., Mgr., MUDr. …</td><td>Ing.</td><td>Nechat prázdné pokud není</td></tr>
+          <tr><td>Titul za</td><td>Ph.D., MBA, ACCA …</td><td>ACCA</td><td>Nechat prázdné pokud není</td></tr>
+          <tr><td>Pozice *</td><td>Pracovní pozice</td><td>Partner</td><td>—</td></tr>
+          <tr><td>Telefon *</td><td>+420 XXX XXX XXX</td><td>+420 724 311 146</td><td>Jednotný formát!</td></tr>
+          <tr><td>E-mail *</td><td>Pracovní e-mail</td><td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3b495258535a495f15515a53545f5a6456577b5c4952555e43155841">[email&#160;protected]</a></td><td>—</td></tr>
+          <tr><td>Adresa</td><td>Adresa pobočky / HQ</td><td>Londýnská 57, Praha 2</td><td>Pokud je na vizitce</td></tr>
+          <tr><td>Web</td><td>Webová adresa</td><td>www.grinex.cz</td><td>—</td></tr>
+          <tr><td>URL pro QR</td><td>Přesná URL pro QR kód</td><td>https://grinex.cz/</td><td>Prázdné = QR kód nedělat</td></tr>
+          <tr><td>Poznámka</td><td>Spec. požadavky</td><td>Bez QR, jiná adresa…</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 12px; color: var(--muted); margin-top: 8px; margin-bottom: 16px;">* Povinné pole — bez něj nelze vizitku dokončit.</p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px;">
+        <div class="block">
+          <div class="block-title">Zkontroluj</div>
+          <ul class="items" style="border: none; box-shadow: none; border-radius: 0;">
+            <li style="border-top: 1px solid var(--border);"><span class="arrow">→</span><span><strong>Jsou data finální a odsouhlasená klientem?</strong></span></li>
+            <li><span class="arrow">→</span><span><strong>Jsou telefonní čísla ve stejném formátu?</strong><br><span style="color:var(--muted)">Sjednotit na: +420 XXX XXX XXX. Klienti dodávají různé formáty.</span></span></li>
+            <li><span class="arrow">→</span><span><strong>Jsou tituly správně rozdělené?</strong><br><span style="color:var(--muted)">Titul před jménem (Ing.) a za jménem (ACCA) musí být ve zvláštních sloupcích.</span></span></li>
+            <li><span class="arrow">→</span><span><strong>Je jasné, kdo dostane QR kód?</strong><br><span style="color:var(--muted)">Sloupec „URL pro QR" — prázdný = bez QR. Pokud QR má být a URL chybí, zablokovat a zeptat se klienta.</span></span></li>
+          </ul>
+        </div>
+        <div class="block">
+          <div class="block-title">Časté chyby v dodání od klientů</div>
+          <ul class="items" style="border: none; box-shadow: none; border-radius: 0;">
+            <li style="border-top: 1px solid var(--border);"><span class="arrow" style="color: #d4870a;">!</span><span><strong>Titul napsaný přímo ke jménu</strong><br><span style="color:var(--muted)">„Ing. Jan Novák" v jednom poli — v šabloně to pak nevypadá správně. Rozdělit do sloupců.</span></span></li>
+            <li><span class="arrow" style="color: #d4870a;">!</span><span><strong>Různé formáty telefonu</strong><br><span style="color:var(--muted)">420724311146 / 724 311 146 / +420724311146 — vždy sjednotit před zahájením.</span></span></li>
+            <li><span class="arrow" style="color: #d4870a;">!</span><span><strong>Chybí URL pro QR, ale QR kód je požadován</strong><br><span style="color:var(--muted)">Zeptat se klienta. Nevymýšlet URL sám od sebe.</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KROK 4 -->
+  <div class="step" id="krok-4">
+    <div class="step-left">
+      <div class="step-dot">4</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step-body">
+      <div class="step-title">Vyplň data do šablony</div>
+
+      <ul class="items">
+        <li><span class="arrow">→</span><span>Vkládej data <strong>copy/paste přímo z tabulky</strong> — nikdy nepřepisuj ručně. Po vložení porovnej každý údaj s Excelem řádek po řádku.</span></li>
+        <li><span class="arrow">→</span><span>Zkontroluj, že <strong>žádný text není oříznutý</strong> a vše sedí v layoutu.</span></li>
+        <li><span class="arrow">→</span><span>Pokud se delší jméno nebo pozice nevejde — <strong>nesnižuj font sám od sebe, konzultuj s PM.</strong></span></li>
+        <li><span class="arrow">→</span><span>Zkontroluj, že <strong>grafika pokrývá celý okraj</strong> framu (spad 3 mm).</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- KROK 5 -->
+  <div class="step" id="krok-5">
+    <div class="step-left">
+      <div class="step-dot">5</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step-body">
+      <div class="step-title">QR kód (pokud je v zakázce)</div>
+
+      <ul class="items">
+        <li><span class="arrow">→</span><span>Zkopíruj URL přesně z Excelu a vygeneruj QR kód na <strong>qrcode-monkey.com</strong>. Alternativně lze použít ChatGPT — výstup musí být vždy <strong>SVG</strong> a URL ověřena naskenováním.</span></li>
+        <li><span class="arrow">→</span><span>Minimální velikost na vizitce: <strong>20 × 20 mm</strong>, ideálně 20–22 mm. Kolem QR kódu zachovej klidovou zónu min. 2 mm — žádné jiné prvky v těsné blízkosti.</span></li>
+        <li><span class="arrow">→</span><span><strong>Naskenuj QR kód mobilem</strong> a ověř, že se otevře správná stránka. Tohle udělej před exportem.</span></li>
+      </ul>
+
+      <div class="warn">⚠️ &nbsp;<span>QR kód vždy preferuj <strong>tmavý na světlém podkladu</strong>. Pokud je vizitka tmavá, umísti QR na světlou plochu nebo box. Invertovanou variantu (světlé moduly na tmavém pozadí) používej <strong>pouze po reálném otestování</strong> — není zaručena čitelnost na všech telefonech a papírech.</span></div>
+    </div>
+  </div>
+
+  <!-- KROK 6 -->
+  <div class="step" id="krok-6">
+    <div class="step-left">
+      <div class="step-dot">6</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step-body">
+      <div class="step-title">Přenes soubor do Adobe Illustratoru</div>
+
+      <ul class="items">
+        <li><span class="arrow">→</span><span>Z Figmy exportuj <strong>přední a zadní stranu jako dva samostatné PDF soubory.</strong></span></li>
+        <li><span class="arrow">→</span><span>Otevři v Illustratoru a převeď barvy do CMYK:<br><strong>Edit → Edit Colors → Convert to CMYK.</strong></span></li>
+        <li><span class="arrow">→</span><span>Zkontroluj černou barvu:<br><span style="color:var(--muted)"><strong>Malé texty a drobné prvky:</strong> C0 M0 Y0 K100<br><strong>Velké tmavé plochy:</strong> může být rich black — ověř s tiskárnou (typicky C60 M40 Y40 K100). RGB black z Figmy (C75 M68 Y67 K90) opravit vždy.</span></span></li>
+        <li><span class="arrow">→</span><span><strong>Texty převeď na křivky ve finální tiskové kopii.</strong> Zduplikuj soubor, v kopii vyber vše (Cmd+A) a použij <strong>Type → Create Outlines</strong>. Master s živými texty zachovej — slouží pro případné opravy. Finální kopii pojmenuj s příponou <em>_PRINT</em>.</span></li>
+        <li><span class="arrow">→</span><span>Zkontroluj spad přímo v Illustratoru: <strong>File → Document Setup → Bleed = 3 mm</strong> na všechny strany. Ověř vizuálně, že grafika skutečně pokrývá celou oblast spadu.</span></li>
+        <li><span class="arrow">→</span><span>Zkontroluj nastavení <strong>přetisku (Overprint)</strong>: bílé prvky, světlé texty a loga na tmavém pozadí nesmí mít zapnutý <em>Overprint Fill</em> ani <em>Overprint Stroke</em> — omylem zapnutý přetisk způsobí, že prvek při tisku „zmizí".<br><span style="color:var(--muted)">Zkontroluj přes <strong>Window → Attributes</strong> v Illustratoru nebo přes <strong>Acrobat → Output Preview → Show: Overprint</strong>. Pokud si nejsi jistý, konzultuj s PM nebo zkušenějším grafikem.</span></span></li>
+      </ul>
+
+      <div class="warn">⚠️ &nbsp;<span>Po převodu do CMYK si barvy vizuálně porovnej s originálem. Sytě nasycené barvy se mohou posunout — upozorni PM, pokud je rozdíl znatelný.</span></div>
+    </div>
+  </div>
+
+  <!-- KROK 7 -->
+  <div class="step" id="krok-7">
+    <div class="step-left">
+      <div class="step-dot">7</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step-body">
+      <div class="step-title">Parciální lak <span style="font-weight:300; color:var(--muted)">— pouze pokud je v zakázce</span></div>
+
+      <p style="font-size:13px; color:var(--mid); margin-bottom:14px;">Parciální lak = lesklá nebo strukturovaná vrstva na části vizitky (logo, jméno…). Tiskárna potřebuje <strong>samostatný soubor nebo vrstvu</strong>, kde jsou lakované plochy vybarveny spot barvou dle jejího požadavku.</p>
+
+      <ul class="items">
+        <li><span class="arrow">1</span><span>Zduplikuj AI soubor přední strany. Pojmenuj: <strong>KLIENT_predni_LAK_[ROZMER].pdf</strong>. Pokud je lak i na zadní straně, celý postup zopakuj i pro zadní stranu a pojmenuj: <strong>KLIENT_zadni_LAK_[ROZMER].pdf</strong></span></li>
+        <li><span class="arrow">2</span><span>Ponech pouze lakované prvky. Vrstvu pojmenuj <strong>VARNISH</strong>.</span></li>
+        <li><span class="arrow">3</span><span>Přebarvi vše na <strong>100% spot barvu</strong> (ne process black). Žádné přechody, průhlednosti ani tenké linky — jen plné plochy a čisté tvary.</span></li>
+        <li><span class="arrow">4</span><span><strong>Nepřesouvej artboard.</strong> Lak-separát musí mít přesně stejnou polohu jako tiskový soubor, jinak se posune.</span></li>
+        <li><span class="arrow">5</span><span>Přidej ořezové značky a spad stejně jako u tiskového souboru.</span></li>
+        <li><span class="arrow">6</span><span>Finální způsob odevzdání <strong>vždy ověř s tiskárnou</strong> — každá to má jinak (samostatný soubor, vrstva v jednom AI, pojmenování spot barvy).</span></li>
+      </ul>
+
+      <div class="warn">⚠️ &nbsp;<span>Lak nesmí pokrývat QR kódy, malé texty ani tenké linky — tiskárny to odmítají tisknout kvůli funkčnosti a kvalitě výsledku.</span></div>
+    </div>
+  </div>
+
+  <!-- KROK 8 -->
+  <div class="step" id="krok-8">
+    <div class="step-left">
+      <div class="step-dot">8</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step-body">
+      <div class="step-title">Finální export — PDF pro tiskárnu</div>
+
+      <ul class="items">
+        <li><span class="arrow">1</span><span>Ulož jako <strong>PDF/X-1a nebo PDF/X-4</strong> dle požadavku tiskárny — File → Save as → Adobe PDF. Pokud tiskárna neurčí jinak, použij PDF/X-4.<br>
+          <span style="color:var(--muted)">Záložka <strong>Marks and Bleeds:</strong> Bleed: 3 mm všude (vždy). Trim Marks a Registration Marks <strong>pouze pokud je tiskárna chce</strong> — ověř předem.</span><br>
+          <span style="color:var(--muted)">Záložka <strong>Output:</strong> Převod barev → <strong>Převést do cílového</strong> · Cíl → <strong>Coated FOGRA39 (ISO 12647-2:2004)</strong>. Tím zajistíš správný barevný prostor pro ofsetový tisk — tiskárny tento profil očekávají a bez něj mohou barvy zkorigovat po svém.</span>
+        </span></li>
+        <li><span class="arrow">2</span><span>Pojmenuj soubory dle konvence a ulož do složky zakázky:<br>
+          <div class="filelist" style="margin-top: 10px;">
+            KLIENT_predni_TISK_[ROZMER].pdf<br>
+            KLIENT_zadni_TISK_[ROZMER].pdf<br>
+            <span class="dim">KLIENT_predni_LAK_[ROZMER].pdf &nbsp;← pouze pokud je parciální lak</span>
+          </div>
+        </span></li>
+        <li><span class="arrow">3</span><span>Otevři PDF v Acrobatu a zkontroluj: <strong>Tools → Print Production → Output Preview</strong> — PDF musí odpovídat požadavku tiskárny (značky dle dohody, bleed 3 mm správně zahrnut, barvy v CMYK).</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- KROK 9 -->
+  <div class="step" id="krok-9">
+    <div class="step-left">
+      <div class="step-dot">9</div>
+    </div>
+    <div class="step-body">
+      <div class="step-title">Schválení finálního PDF klientem</div>
+
+      <p style="font-size:13px; color:var(--mid); margin-bottom:14px;">Před odesláním do tiskárny musí klient vidět a odsouhlasit finální PDF s reálnými daty. Právě zde se nejčastěji odhalí překlepy nebo chyby v kontaktech.</p>
+
+      <ul class="items">
+        <li><span class="arrow">→</span><span>Pošli PM PDF náhled přední a zadní strany všech vizitek — PM zajistí schválení u klienta.</span></li>
+        <li><span class="arrow">→</span><span><strong>Bez písemného schválení neposílej soubory do tiskárny.</strong></span></li>
+        <li><span class="arrow">→</span><span>Po schválení odešli soubory do tiskárny dle odkazu od PM.</span></li>
+      </ul>
+
+      <div class="block" style="margin-top: 16px;">
+        <div class="block-title">Náhled pro klienta ≠ tiskové PDF</div>
+        <ul class="items" style="border: none; box-shadow: none; border-radius: 0;">
+          <li style="border-top: 1px solid var(--border);"><span class="arrow">→</span><span><strong>Náhled pro klienta</strong> — čistý export bez spadu a bez tiskových značek, ve formátu PDF nebo JPG. Klient vidí jen výslednou vizitku tak, jak bude vypadat po ořezu.</span></li>
+          <li><span class="arrow">→</span><span><strong>Tiskové PDF</strong> — samostatný export se spadem a případně se značkami dle požadavku tiskárny. Tento soubor klientovi standardně neposílej.</span></li>
+          <li><span class="arrow">→</span><span>Klient nemusí rozumět tiskové přípravě — posílat mu produkční PDF se spadem a ořezovými značkami zbytečně vyvolává otázky a zmatení.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- CHECKLIST -->
+  <div id="checklist" style="margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--border);">
+    <div class="section-title">Checklist před odevzdáním</div>
+
+    <ul class="checklist">
+      <li class="cat">Design &amp; Layout</li>
+      <li><div class="box"></div> Návrh designu schválen klientem (krok 1)</li>
+      <li><div class="box"></div> Produkční soubor připraven dle šablony agentury (krok 2)</li>
+      <li><div class="box"></div> Spad (grafika) pokrývá celý okraj framu</li>
+      <li><div class="box"></div> Texty min. 7–8 pt, bez extrémně tenkých řezů, zkontrolováno ve skutečné velikosti 1:1</li>
+      <li><div class="box"></div> Bitmapová grafika min. 300 DPI ve finální velikosti, logo ve vektoru</li>
+
+      <li class="cat">Data</li>
+      <li><div class="box"></div> Klient písemně potvrdil, že data jsou finální</li>
+      <li><div class="box"></div> Telefony v jednotném formátu</li>
+      <li><div class="box"></div> Texty nejsou oříznuté, vše min. 3 mm od okraje</li>
+      <li><div class="box"></div> QR kód naskenován mobilem — otevírá správnou stránku</li>
+
+      <li class="cat">Illustrator</li>
+      <li><div class="box"></div> Barvy převedeny do CMYK</li>
+      <li><div class="box"></div> Černá zkontrolována — malé prvky K100, velké plochy dle tiskárny</li>
+      <li><div class="box"></div> Overprint zkontrolován — bílé a světlé prvky bez Overprint Fill / Stroke</li>
+      <li><div class="box"></div> Finální tisková kopie (_PRINT) — texty převedeny na křivky (Type → Create Outlines), master zůstává editovatelný</li>
+      <li><div class="box"></div> Spad 3 mm ověřen v Illustratoru (File → Document Setup), grafika pokrývá celou oblast spadu</li>
+
+      <li class="cat">Parciální lak (pokud je v zakázce)</li>
+      <li><div class="box"></div> Lak-separát: samostatné PDF, vrstva VARNISH, spot barva, bez efektů a průhledností</li>
+      <li><div class="box"></div> Formát odevzdání potvrzen s tiskárnou</li>
+
+      <li class="cat">Finální PDF</li>
+      <li><div class="box"></div> Značky odpovídají požadavku tiskárny (Trim / Registration pouze na vyžádání, Bleed 3 mm vždy)</li>
+      <li><div class="box"></div> Spad 3 mm je zahrnut v exportu</li>
+      <li><div class="box"></div> Barevný profil nastaven na Coated FOGRA39 (Output → Převést do cílového)</li>
+      <li><div class="box"></div> PDF zkontrolováno v Acrobat Output Preview</li>
+      <li><div class="box"></div> Soubory pojmenovány dle konvence (včetně rozměru)</li>
+      <li><div class="box"></div> Klient písemně schválil finální PDF před tiskem</li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  <video class="footer-video" autoplay muted loop playsinline>
+    <source src="V4-Final.mp4" type="video/mp4">
+  </video>
+  <div class="footer-meta">
+    <span>ON-BOARD.CZ · SOP pro grafiky</span>
+    <span>Výroba vizitek</span>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Střídání barev kroků
+  document.querySelectorAll('.step').forEach(function (step, i) {
+    step.classList.add(i % 2 === 0 ? 'step-odd' : 'step-even');
+  });
+
+  // Accordion
+  document.querySelectorAll('.step-title').forEach(function (title) {
+    // Chevron
+    var chev = document.createElement('span');
+    chev.className = 'step-chev';
+    chev.innerHTML = '&#9662;';
+    title.appendChild(chev);
+
+    // Obal obsahu po titulku do .step-content
+    var body = title.closest('.step-body');
+    var content = document.createElement('div');
+    content.className = 'step-content';
+    var sibling = title.nextSibling;
+    while (sibling) {
+      var next = sibling.nextSibling;
+      content.appendChild(sibling);
+      sibling = next;
+    }
+    body.appendChild(content);
+
+    // Přirozená výška pro animaci
+    content.style.maxHeight = content.scrollHeight + 'px';
+    requestAnimationFrame(function () {
+      content.style.maxHeight = 'none';
+    });
+
+    var step = title.closest('.step');
+
+    title.addEventListener('click', function () {
+      if (step.classList.contains('is-collapsed')) {
+        step.classList.remove('is-collapsed');
+        content.style.maxHeight = content.scrollHeight + 'px';
+        content.addEventListener('transitionend', function handler() {
+          if (!step.classList.contains('is-collapsed')) content.style.maxHeight = 'none';
+          content.removeEventListener('transitionend', handler);
+        });
+      } else {
+        content.style.maxHeight = content.scrollHeight + 'px';
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            content.style.maxHeight = '0';
+            step.classList.add('is-collapsed');
+          });
+        });
+      }
+    });
+  });
+
+  // Lightbox
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  document.querySelectorAll('.card-slide img').forEach(function(img) {
+    img.addEventListener('click', function(e) {
+      e.stopPropagation();
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.classList.add('is-open');
+    });
+  });
+  lb.addEventListener('click', function() { lb.classList.remove('is-open'); });
+  document.getElementById('lightbox-close').addEventListener('click', function() { lb.classList.remove('is-open'); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') lb.classList.remove('is-open'); });
+
+  // Card slider
+  var slider = document.querySelector('.card-slider');
+  if (slider) {
+    var csTrack = slider.querySelector('.card-track');
+    var csDots = slider.querySelectorAll('.cs-dot');
+    var csTotal = slider.querySelectorAll('.card-slide').length;
+    var csCurrent = 0;
+    function csGoTo(n) {
+      csCurrent = (n + csTotal) % csTotal;
+      csTrack.style.transform = 'translateX(-' + (csCurrent * 100) + '%)';
+      csDots.forEach(function(d, i) { d.classList.toggle('active', i === csCurrent); });
+    }
+    slider.querySelector('.cs-prev').addEventListener('click', function() { csGoTo(csCurrent - 1); });
+    slider.querySelector('.cs-next').addEventListener('click', function() { csGoTo(csCurrent + 1); });
+    csDots.forEach(function(dot, i) { dot.addEventListener('click', function() { csGoTo(i); }); });
+  }
+
+  // Sidenav – zvýraznění aktivní sekce
+  var snavLinks = document.querySelectorAll('.sidenav-list a');
+  var navSections = Array.from(document.querySelectorAll('#vstupni-kontrola, #krok-1, #krok-2, #krok-3, #krok-4, #krok-5, #krok-6, #krok-7, #krok-8, #krok-9, #checklist'));
+  if (snavLinks.length && navSections.length) {
+    var snObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          snavLinks.forEach(function (l) { l.classList.remove('active'); });
+          var hit = document.querySelector('.sidenav-list a[href="#' + entry.target.id + '"]');
+          if (hit) hit.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-10% 0px -60% 0px', threshold: 0 });
+    navSections.forEach(function (s) { snObs.observe(s); });
+  }
+});
+</script>
+</body>
+</html>
